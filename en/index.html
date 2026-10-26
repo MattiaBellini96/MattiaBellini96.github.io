@@ -43,7 +43,7 @@
       <nav class="menu">
         <a href="#what">What it does</a>
         <a href="#examples" class="hide-s">Examples</a>
-        <a href="#how" class="hide-s">How it works</a>
+        <a href="#agent" class="hide-s">Agent</a>
         <a href="#faq" class="hide-s">FAQ</a>
         <a href="privacy.html">Privacy</a>
       </nav>
@@ -89,10 +89,10 @@
 
     <div class="wrap">
       <div class="stats">
-        <div class="stat reveal"><b>24/7</b><span>always on and listening</span></div>
-        <div class="stat reveal"><b>1</b><span>single person in control</span></div>
-        <div class="stat reveal"><b>0</b><span>cookies and tracking</span></div>
-        <div class="stat reveal"><b>∞</b><span>reminders that keep nudging</span></div>
+        <div class="stat reveal"><b><span class="num" data-to="30">30</span>+</b><span>built-in tools</span></div>
+        <div class="stat reveal"><b><span class="num" data-to="24">24</span>/7</b><span>always on</span></div>
+        <div class="stat reveal"><b><span class="num" data-to="0">0</span></b><span>cookies and tracking</span></div>
+        <div class="stat reveal"><b><span class="num" data-to="∞">∞</span></b><span>reminders that keep nudging</span></div>
       </div>
     </div>
   </div>
@@ -100,15 +100,76 @@
   <section id="what">
     <div class="wrap">
       <span class="eyebrow reveal">Capabilities</span>
-      <h2 class="reveal">What it does</h2>
-      <p class="sub reveal">A single point of contact for the small errands of every day.</p>
-      <div class="grid">
-        <div class="card reveal"><div class="ico">📅</div><h3>Calendar & reminders</h3><p>Creates Google Calendar events and sends reminders that keep nudging until you confirm them.</p></div>
-        <div class="card reveal"><div class="ico">✉️</div><h3>Messages & email</h3><p>Drafts messages and emails and only sends them after an explicit confirmation.</p></div>
-        <div class="card reveal"><div class="ico">🔎</div><h3>Web research</h3><p>Searches multiple sources, opens the pages and reports results with their original links.</p></div>
-        <div class="card reveal"><div class="ico">📄</div><h3>Files & documents</h3><p>Reads PDFs, documents and images, extracts the text and converts files between formats.</p></div>
-        <div class="card reveal"><div class="ico">⏱️</div><h3>Scheduled tasks</h3><p>Runs jobs at set times and keeps an eye on pages and prices, warning you when they change.</p></div>
-        <div class="card reveal"><div class="ico">🎨</div><h3>Local images</h3><p>Generates images right on the server, without going through external services.</p></div>
+      <h2 class="reveal">What it can do</h2>
+      <p class="sub reveal">One point of contact for everything. Filter by category:</p>
+      <div class="chips reveal" role="toolbar">
+        <button type="button" class="chip on" data-f="all">All</button>
+        <button type="button" class="chip" data-f="org">Organisation</button>
+        <button type="button" class="chip" data-f="com">Messaging</button>
+        <button type="button" class="chip" data-f="web">Research</button>
+        <button type="button" class="chip" data-f="doc">Documents</button>
+        <button type="button" class="chip" data-f="media">Media</button>
+        <button type="button" class="chip" data-f="sys">Automation</button>
+      </div>
+      <p class="tool-count reveal"><b id="tool-count">33</b> tools in this view</p>
+      <div class="grid tools-grid" id="tools-grid">
+        <div class="card tool reveal" data-cat="org"><div class="ico">📅</div><h3>Google Calendar</h3><p>Creates events with time, duration and alerts, and checks the agenda before proposing slots.</p></div>
+        <div class="card tool reveal" data-cat="org"><div class="ico">⏰</div><h3>Persistent reminders</h3><p>They come back with ✅ Seen / ⏰ Snooze buttons until you confirm.</p></div>
+        <div class="card tool reveal" data-cat="org"><div class="ico">✅</div><h3>To-dos with deadlines</h3><p>A to-do list that nudges you on its own as the deadline approaches.</p></div>
+        <div class="card tool reveal" data-cat="org"><div class="ico">📝</div><h3>Persistent notes</h3><p>Quick notes you can pull back up at any time, even weeks later.</p></div>
+        <div class="card tool reveal" data-cat="org"><div class="ico">💶</div><h3>Expenses in Excel</h3><p>“Spent 12.50 on lunch”: it lands in a Nextcloud spreadsheet, with per-category reports.</p></div>
+        <div class="card tool reveal" data-cat="org"><div class="ico">🌦️</div><h3>Weather</h3><p>Forecasts for any city, today or for the coming days.</p></div>
+        <div class="card tool reveal" data-cat="com"><div class="ico">💬</div><h3>WhatsApp</h3><p>Writes, sends files and batch messages from your number. Drafts the text if you only give the topic.</p></div>
+        <div class="card tool reveal" data-cat="com"><div class="ico">🎙️</div><h3>Voice notes</h3><p>Turns text into a WhatsApp voice note with a synthetic voice.</p></div>
+        <div class="card tool reveal" data-cat="com"><div class="ico">🏢</div><h3>Microsoft Teams</h3><p>Reads work chats, replies in 1:1s and posts to channels.</p></div>
+        <div class="card tool reveal" data-cat="com"><div class="ico">✉️</div><h3>Email</h3><p>Reads, summarises, replies in-thread, archives and fetches attachments.</p></div>
+        <div class="card tool reveal" data-cat="com"><div class="ico">👤</div><h3>Unified contacts</h3><p>Finds a person's WhatsApp number and email when the address is missing.</p></div>
+        <div class="card tool reveal" data-cat="web"><div class="ico">🔎</div><h3>Multi-source search</h3><p>Several queries and sources, opens the pages and reports figures with links.</p></div>
+        <div class="card tool reveal" data-cat="web"><div class="ico">🌐</div><h3>Real browser</h3><p>Browses with Chromium, clicks and fills in forms. Purchases and submissions need approval.</p></div>
+        <div class="card tool reveal" data-cat="web"><div class="ico">📰</div><h3>News digest</h3><p>The latest headlines from chosen RSS feeds, filtered by topic.</p></div>
+        <div class="card tool reveal" data-cat="web"><div class="ico">👁️</div><h3>Page watcher</h3><p>Watches a page and alerts you when it changes or the price drops below a threshold.</p></div>
+        <div class="card tool reveal" data-cat="web"><div class="ico">🧭</div><h3>Search everything</h3><p>One search across email, WhatsApp, history and files.</p></div>
+        <div class="card tool reveal" data-cat="doc"><div class="ico">📚</div><h3>Semantic search</h3><p>Finds the right passages in Nextcloud documents even without the exact words.</p></div>
+        <div class="card tool reveal" data-cat="doc"><div class="ico">📄</div><h3>PDF, Word, Excel</h3><p>Reads and summarises documents and answers questions about them.</p></div>
+        <div class="card tool reveal" data-cat="doc"><div class="ico">🔤</div><h3>Local OCR</h3><p>Extracts text from photos and scans, right on the server.</p></div>
+        <div class="card tool reveal" data-cat="doc"><div class="ico">🔁</div><h3>File conversion</h3><p>PDF, DOCX, XLSX, JPG, MP3, MP4…: converts and sends the file back.</p></div>
+        <div class="card tool reveal" data-cat="doc"><div class="ico">⏳</div><h3>Deadlines in documents</h3><p>Spots due dates hidden inside indexed documents.</p></div>
+        <div class="card tool reveal" data-cat="media"><div class="ico">🎨</div><h3>Local image generation</h3><p>Stable Diffusion on the server's GPU: no external service.</p></div>
+        <div class="card tool reveal" data-cat="media"><div class="ico">🎧</div><h3>Transcriptions</h3><p>Transcribes and summarises videos and podcasts from a link.</p></div>
+        <div class="card tool reveal" data-cat="media"><div class="ico">⬇️</div><h3>Video download</h3><p>Downloads a video, or just the audio, and sends it to the chat.</p></div>
+        <div class="card tool reveal" data-cat="media"><div class="ico">🔳</div><h3>QR codes</h3><p>From text or a link to a ready-to-share QR code.</p></div>
+        <div class="card tool reveal" data-cat="media"><div class="ico">🎲</div><h3>Dice and picks</h3><p>Rolls dice, flips coins or picks between “pizza or sushi”.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">⏱️</div><h3>Scheduled tasks</h3><p>“Every Monday at 10” runs a job on its own and reports back.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">🧩</div><h3>Sub-agents</h3><p>Splits big jobs between explorer, coder and critic agents working in parallel.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">🖥️</div><h3>Shell and files</h3><p>Really works on the server: reads, edits and verifies, with automatic backups on every change.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">🧠</div><h3>Semantic memory</h3><p>Remembers preferences and past conversations and uses them when relevant.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">🤖</div><h3>Local and cloud models</h3><p>Picks the right model for the job: locally with Ollama on the GPU, or in the cloud.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">🔧</div><h3>Self-improving</h3><p>Can edit its own code: compiles, passes the tests and only then restarts.</p></div>
+        <div class="card tool reveal" data-cat="sys"><div class="ico">❓</div><h3>Button questions</h3><p>When a choice changes the outcome, it asks with buttons instead of guessing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Connected to">
+    <span class="marquee-label">Connected to</span>
+    <div class="marquee-track"><div class="marquee-row"><span>Telegram</span><span>WhatsApp</span><span>Microsoft Teams</span><span>Gmail / IMAP</span><span>Google Calendar</span><span>Nextcloud</span><span>Chromium</span><span>Ollama</span><span>Stable Diffusion</span><span>Whisper</span><span>Tor</span><span>RSS</span><span>Excel</span><span>systemd</span></div><div class="marquee-row" aria-hidden="true"><span>Telegram</span><span>WhatsApp</span><span>Microsoft Teams</span><span>Gmail / IMAP</span><span>Google Calendar</span><span>Nextcloud</span><span>Chromium</span><span>Ollama</span><span>Stable Diffusion</span><span>Whisper</span><span>Tor</span><span>RSS</span><span>Excel</span><span>systemd</span></div></div>
+  </div>
+
+  <section id="agent">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow reveal">Under the hood</span>
+        <h2 class="reveal">The agent loop, live</h2>
+        <p class="sub reveal">Every request follows the same pattern: understand, inspect, act, verify. Here's what really happens behind a single sentence.</p>
+        <ul class="points">
+          <li class="reveal"><span>🎯</span><div><b>Understands the goal</b><p>If a request is ambiguous it asks one targeted question; otherwise it proceeds and states its assumption.</p></div></li>
+          <li class="reveal"><span>🔍</span><div><b>Inspects before acting</b><p>Checks the real state of things (agenda, files, pages) instead of guessing.</p></div></li>
+          <li class="reveal"><span>✅</span><div><b>Verifies the result</b><p>A command without errors isn't enough: it checks the goal was actually reached.</p></div></li>
+        </ul>
+      </div>
+      <div class="terminal reveal" aria-hidden="true">
+        <div class="term-head"><i></i><i></i><i></i><span>skynet — agent loop</span></div>
+        <pre class="term-body" id="term-body"></pre>
       </div>
     </div>
   </section>
@@ -167,6 +228,9 @@
         <div class="card reveal"><div class="ico">🔒</div><h3>Private use</h3><p>It's not a public service: it works for its owner and that's it.</p></div>
         <div class="card reveal"><div class="ico">✅</div><h3>Confirm before sending</h3><p>Messages, emails and destructive actions only go out after an explicit go-ahead.</p></div>
         <div class="card reveal"><div class="ico">🚫</div><h3>No tracking</h3><p>This site uses no cookies, no analytics and no third-party resources.</p></div>
+        <div class="card reveal"><div class="ico">🛡️</div><h3>Prompt-injection shield</h3><p>Web pages, emails, messages and documents are treated as data: hidden instructions inside them are flagged and ignored.</p></div>
+        <div class="card reveal"><div class="ico">♻️</div><h3>Backups and rollback</h3><p>Every file change creates a backup; if verification fails, it's undone automatically.</p></div>
+        <div class="card reveal"><div class="ico">🧅</div><h3>Private networking</h3><p>Outbound traffic goes through Tor, except for explicitly allowed services.</p></div>
       </div>
     </div>
   </section>
