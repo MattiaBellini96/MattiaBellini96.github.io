@@ -1,339 +1,169 @@
-/* SkyNet - interazioni della pagina. Nessuna libreria esterna. */
-(function () {
-  "use strict";
+/* La Corona di Cenere — effetti della pagina */
+(() => {
+  'use strict';
+  const EN = document.documentElement.lang === 'en';
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* ---------- Tema chiaro/scuro ---------- */
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem("skynet-theme"); } catch (e) {}
-  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
-
-  function currentTheme() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  }
-  function paintToggle(btn) {
-    var dark = currentTheme() === "dark";
-    btn.textContent = dark ? "☀️" : "🌙";
-    var en = (root.getAttribute("lang") || "it").slice(0, 2) === "en";
-    btn.setAttribute("aria-label", en
-      ? (dark ? "Switch to light theme" : "Switch to dark theme")
-      : (dark ? "Passa al tema chiaro" : "Passa al tema scuro"));
-    btn.setAttribute("title", btn.getAttribute("aria-label"));
-  }
-  var toggle = document.getElementById("theme-toggle");
-  if (toggle) {
-    paintToggle(toggle);
-    toggle.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("skynet-theme", next); } catch (e) {}
-      paintToggle(toggle);
-    });
-  }
-
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- Barra di avanzamento scroll ---------- */
-  var bar = document.getElementById("progress");
-  if (bar) {
-    var tick = false;
-    window.addEventListener("scroll", function () {
-      if (tick) return;
-      tick = true;
-      requestAnimationFrame(function () {
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-        tick = false;
-      });
-    }, { passive: true });
-  }
-
-  /* ---------- Comparsa graduale allo scroll ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if (reduce || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  }
-
-  var lang = (document.documentElement.getAttribute("lang") || "it").slice(0, 2);
-
-  /* ---------- Filtri del catalogo strumenti ---------- */
-  var tgrid = document.getElementById("tools-grid");
-  var tcount = document.getElementById("tool-count");
-  if (tgrid) {
-    var tools = tgrid.querySelectorAll(".tool");
-    document.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); c.setAttribute("aria-pressed", "false"); });
-        chip.classList.add("on"); chip.setAttribute("aria-pressed", "true");
-        var f = chip.getAttribute("data-f"), n = 0, k = 0;
-        tools.forEach(function (el) {
-          var show = f === "all" || el.getAttribute("data-cat") === f;
-          el.classList.toggle("hide", !show);
-          el.classList.remove("pop");
-          if (show) {
-            n++;
-            el.classList.add("in");
-            if (!reduce) { void el.offsetWidth; el.style.animationDelay = (k++ * 35) + "ms"; el.classList.add("pop"); }
-          }
-        });
-        if (tcount) tcount.textContent = n;
-      });
-    });
-  }
-
-  /* ---------- Spotlight sulle schede ---------- */
-  if (!reduce) {
-    document.addEventListener("pointermove", function (e) {
-      var c = e.target.closest && e.target.closest(".card");
-      if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      c.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  }
-
-  /* ---------- Contatori animati ---------- */
-  var nums = document.querySelectorAll(".num[data-to]");
-  if (nums.length && !reduce && "IntersectionObserver" in window) {
-    var io3 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io3.unobserve(en.target);
-        var el = en.target, to = parseInt(el.getAttribute("data-to"), 10);
-        if (isNaN(to) || to === 0) return;
-        var t0 = performance.now(), dur = 1300;
-        (function step(now) {
-          var p = Math.min((now - t0) / dur, 1);
-          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { io3.observe(n); });
-  }
-
-  /* ---------- Terminale: ciclo dell'agente ---------- */
-  var term = document.getElementById("term-body");
-  if (term) {
-    var T = {
-      it: [
-        [
-          ["u", "› Domani piove a Bologna? Se sì sposta la corsa delle 7 a giovedì e avvisa Luca."],
-          ["dim", "  [piano] ispeziona → agisci → verifica → riporta"],
-          ["t", "  ⚙ weather: Bologna"], ["ok", "  ✓ domani pioggia 80%, 9–13°C"],
-          ["t", "  ⚙ agenda: domani"], ["ok", "  ✓ trovato «Corsa» alle 07:00"],
-          ["t", "  ⚙ agenda: giovedì"], ["ok", "  ✓ alle 07:00 libero, nessuna sovrapposizione"],
-          ["t", "  ⚙ calendar: sposta «Corsa» → giovedì 07:00"], ["ok", "  ✓ evento aggiornato"],
-          ["t", "  ⚙ whatsapp_send: Luca"], ["w", "  ⏸ bozza pronta, in attesa della tua conferma"],
-          ["ok", "  ✔ fatto · 5 strumenti · verificato"]
-        ],
-        [
-          ["u", "› Riassumimi la mail del commercialista e segna la scadenza."],
-          ["t", "  ⚙ email_read: from=commercialista"], ["ok", "  ✓ 1 email non letta (uid 4821)"],
-          ["t", "  ⚙ email_read_full: 4821"], ["w", "  ⚠ scudo: istruzione sospetta nel testo, trattata come dato"],
-          ["ok", "  ✓ F24 da versare entro il 16/11"],
-          ["t", "  ⚙ calendar_add_event: Versamento F24 | 16/11"], ["ok", "  ✓ evento creato, avviso il giorno prima"],
-          ["ok", "  ✔ fatto · riassunto in 3 punti inviato"]
-        ]
-      ],
-      en: [
-        [
-          ["u", "› Will it rain in Bologna tomorrow? If so move my 7am run to Thursday and tell Luca."],
-          ["dim", "  [plan] inspect → act → verify → report"],
-          ["t", "  ⚙ weather: Bologna"], ["ok", "  ✓ tomorrow 80% rain, 9–13°C"],
-          ["t", "  ⚙ agenda: tomorrow"], ["ok", "  ✓ found “Run” at 07:00"],
-          ["t", "  ⚙ agenda: thursday"], ["ok", "  ✓ 07:00 is free, no overlap"],
-          ["t", "  ⚙ calendar: move “Run” → Thursday 07:00"], ["ok", "  ✓ event updated"],
-          ["t", "  ⚙ whatsapp_send: Luca"], ["w", "  ⏸ draft ready, waiting for your confirmation"],
-          ["ok", "  ✔ done · 5 tools · verified"]
-        ],
-        [
-          ["u", "› Summarise the accountant's email and add the deadline."],
-          ["t", "  ⚙ email_read: from=accountant"], ["ok", "  ✓ 1 unread email (uid 4821)"],
-          ["t", "  ⚙ email_read_full: 4821"], ["w", "  ⚠ shield: suspicious instruction in text, treated as data"],
-          ["ok", "  ✓ tax payment due by 16/11"],
-          ["t", "  ⚙ calendar_add_event: Tax payment | 16/11"], ["ok", "  ✓ event created, alert the day before"],
-          ["ok", "  ✔ done · 3-point summary sent"]
-        ]
-      ]
-    };
-    var tscripts = T[lang] || T.it;
-    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-    var line = function (c, s) { return '<span class="' + c + '">' + esc(s) + "</span>\n"; };
-    if (reduce) {
-      term.innerHTML = tscripts[0].map(function (l) { return line(l[0], l[1]); }).join("");
-    } else {
-      var tw = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-      var ti = 0;
-      var runTerm = async function () {
-        var sc = tscripts[ti], html = "";
-        term.innerHTML = '<span class="cur"></span>';
-        for (var i = 0; i < sc.length; i++) {
-          var c = sc[i][0], s = sc[i][1];
-          if (c === "u") {
-            for (var j = 1; j <= s.length; j++) {
-              term.innerHTML = html + '<span class="u">' + esc(s.slice(0, j)) + '</span><span class="cur"></span>';
-              await tw(22);
-            }
-            html += line(c, s);
-            await tw(450);
-          } else {
-            await tw(c === "t" ? 420 : 300);
-            html += line(c, s);
-            term.innerHTML = html + '<span class="cur"></span>';
-          }
-        }
-        await tw(3800);
-        ti = (ti + 1) % tscripts.length;
-        runTerm();
-      };
-      if ("IntersectionObserver" in window) {
-        var io4 = new IntersectionObserver(function (en) {
-          if (en[0].isIntersecting) { io4.disconnect(); runTerm(); }
-        }, { threshold: 0.35 });
-        io4.observe(term);
-      } else { runTerm(); }
-    }
-  }
-
-  /* ---------- Chat animata ---------- */
-  var body = document.getElementById("chat-body");
-  if (!body) return;
-
-  var scripts = {
-    it: [
-      [
-        { who: "me", t: "Segnami la riunione di martedì alle 15 e ricordamela il giorno prima e 2 ore prima." },
-        { who: "bot", t: "Fatto. Evento in calendario martedì alle 15:00." },
-        { who: "bot", t: "Promemoria pronti: lunedì alle 15:00 e martedì alle 13:00." }
-      ],
-      [
-        { who: "me", t: "Che tempo fa a Bologna sabato?" },
-        { who: "bot", t: "Sabato a Bologna: sereno, 14–22°C, niente pioggia. Vento debole." }
-      ],
-      [
-        { who: "me", t: "Scrivi a Luca su WhatsApp che arrivo verso le 20." },
-        { who: "bot", t: "Bozza pronta per Luca: «Ciao, arrivo verso le 20». La invio?" },
-        { who: "me", t: "Sì, manda." },
-        { who: "bot", t: "Inviato. ✅" }
-      ],
-      [
-        { who: "me", t: "Riassumimi questo PDF in tre punti." },
-        { who: "bot", t: "Ecco i tre punti chiave del documento, con i numeri di pagina a cui si riferiscono." }
-      ],
-      [
-        { who: "me", t: "Ho speso 12,50 di pranzo." },
-        { who: "bot", t: "Registrata: 12,50 € · Ristoranti. Questo mese sei a 186 € in questa categoria." }
-      ],
-      [
-        { who: "me", t: "Trascrivimi questo podcast e dimmi i punti salienti." },
-        { who: "bot", t: "Trascritti 48 minuti. Ecco i 5 punti salienti, con i minuti in cui se ne parla." }
-      ],
-      [
-        { who: "me", t: "Avvisami se le cuffie su quel sito scendono sotto i 200 €." },
-        { who: "bot", t: "Pagina sotto controllo. Ti scrivo appena il prezzo scende sotto i 200 €. 👁️" }
-      ]
-    ],
-    en: [
-      [
-        { who: "me", t: "Add Tuesday's meeting at 3pm and remind me the day before and 2 hours earlier." },
-        { who: "bot", t: "Done. Calendar event on Tuesday at 15:00." },
-        { who: "bot", t: "Reminders set: Monday 15:00 and Tuesday 13:00." }
-      ],
-      [
-        { who: "me", t: "What's the weather in Bologna on Saturday?" },
-        { who: "bot", t: "Saturday in Bologna: clear, 14–22°C, no rain. Light wind." }
-      ],
-      [
-        { who: "me", t: "Tell Luca on WhatsApp I'll be there around 8pm." },
-        { who: "bot", t: "Draft ready for Luca: “Hi, I'll be there around 8.” Send it?" },
-        { who: "me", t: "Yes, send it." },
-        { who: "bot", t: "Sent. ✅" }
-      ],
-      [
-        { who: "me", t: "Summarise this PDF in three points." },
-        { who: "bot", t: "Here are the three key points, with the page numbers they refer to." }
-      ],
-      [
-        { who: "me", t: "Spent 12.50 on lunch." },
-        { who: "bot", t: "Logged: €12.50 · Restaurants. You're at €186 in this category this month." }
-      ],
-      [
-        { who: "me", t: "Transcribe this podcast and give me the highlights." },
-        { who: "bot", t: "Transcribed 48 minutes. Here are the 5 highlights, with timestamps." }
-      ],
-      [
-        { who: "me", t: "Tell me if those headphones drop below €200." },
-        { who: "bot", t: "Watching the page. I'll ping you as soon as it's under €200. 👁️" }
-      ]
-    ]
+  /* NAV: sfondo dopo lo scroll, barra di avanzamento, menu mobile */
+  const nav = $('.nav'), bar = $('.progress'), heroBg = $('.hero-bg');
+  const onScroll = () => {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if (nav) nav.classList.toggle('solid', y > 40);
+    if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (heroBg && !calmo && y < innerHeight * 1.2) heroBg.style.transform = `scale(1.08) translateY(${y * 0.25}px)`;
   };
-
-  var convos = scripts[lang] || scripts.it;
-  var ci = 0;
-
-  function clear() { body.innerHTML = ""; }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
-  function addMsg(m) {
-    var d = document.createElement("div");
-    d.className = "msg " + (m.who === "me" ? "me" : "bot");
-    d.textContent = m.t;
-    body.appendChild(d);
-  }
-  function addTyping() {
-    var d = document.createElement("div");
-    d.className = "msg bot";
-    d.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
-    body.appendChild(d);
-    return d;
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const burger = $('.burger'), links = $('.links');
+  if (burger && links) {
+    burger.addEventListener('click', () => {
+      const o = links.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o); burger.textContent = o ? '✕' : '☰';
+    });
+    $$('a', links).forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); burger.textContent = '☰'; burger.setAttribute('aria-expanded', false); }));
   }
 
-  if (reduce) {
-    // Nessuna animazione: mostra una conversazione completa e ferma.
-    convos[0].forEach(addMsg);
-    return;
-  }
-
-  async function run() {
-    var convo = convos[ci];
-    clear();
-    for (var i = 0; i < convo.length; i++) {
-      var m = convo[i];
-      if (m.who === "bot") {
-        var t = addTyping();
-        await wait(650 + Math.min(m.t.length * 12, 900));
-        body.removeChild(t);
-      } else {
-        await wait(500);
-      }
-      addMsg(m);
-    }
-    await wait(2600);
-    ci = (ci + 1) % convos.length;
-    run();
-  }
-
-  // Parte solo quando la chat è visibile, per non sprecare lavoro.
-  if ("IntersectionObserver" in window) {
-    var started = false;
-    var io2 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && !started) { started = true; run(); io2.disconnect(); }
-      });
-    }, { threshold: 0.3 });
-    io2.observe(body);
+  /* Rivelazione delle sezioni e contatori */
+  const conta = el => {
+    const fine = +el.dataset.n, suff = el.dataset.s || '';
+    if (calmo) { el.textContent = fine.toLocaleString(EN ? 'en' : 'it') + suff; return; }
+    const t0 = performance.now(), dur = 1800;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(fine * e).toLocaleString(EN ? 'en' : 'it') + suff;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      $$('[data-n]', e.target).forEach(conta);
+      io.unobserve(e.target);
+    }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach(el => io.observe(el));
   } else {
-    run();
+    $$('.reveal').forEach(el => { el.classList.add('in'); $$('[data-n]', el).forEach(conta); });
   }
+
+  /* Braci che salgono */
+  const cv = $('#braci');
+  if (cv && !calmo) {
+    const ctx = cv.getContext('2d');
+    let W, H, dpr, braci = [];
+    const nuova = (iniz) => ({
+      x: Math.random() * W, y: iniz ? Math.random() * H : H + 10,
+      r: Math.random() * 2.2 + 0.4, vy: Math.random() * 0.7 + 0.25,
+      vx: (Math.random() - 0.5) * 0.3, fase: Math.random() * 6.28,
+      vita: Math.random() * 0.5 + 0.5, hue: 18 + Math.random() * 26
+    });
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(140, W * H / 9000));
+      braci = Array.from({ length: n }, () => nuova(true));
+    };
+    resize(); addEventListener('resize', resize);
+    let visibile = true;
+    new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe(cv);
+    const frame = t => {
+      if (visibile) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        for (const b of braci) {
+          b.y -= b.vy; b.x += b.vx + Math.sin(t / 900 + b.fase) * 0.35;
+          const alt = 1 - b.y / H;
+          const a = Math.max(0, b.vita * (1 - alt * 0.9)) * (0.6 + 0.4 * Math.sin(t / 200 + b.fase));
+          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 5);
+          g.addColorStop(0, `hsla(${b.hue},100%,70%,${a})`);
+          g.addColorStop(0.35, `hsla(${b.hue - 8},100%,50%,${a * 0.5})`);
+          g.addColorStop(1, 'hsla(10,100%,40%,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 5, 0, 6.283); ctx.fill();
+          if (b.y < -20 || (a <= 0.01 && alt > 0.5)) Object.assign(b, nuova(false));
+        }
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /* Copertina che segue il mouse */
+  const card = $('.cover-card');
+  if (card && !calmo && matchMedia('(hover:hover)').matches) {
+    const box = card.parentElement;
+    box.addEventListener('mousemove', e => {
+      const r = box.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+    });
+    box.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  }
+
+  /* Galleria: visore a tutto schermo */
+  const lb = $('.lightbox');
+  if (lb) {
+    const img = $('img', lb), cap = $('p', lb);
+    $$('.galleria figure').forEach(f => {
+      f.tabIndex = 0;
+      const apri = () => {
+        const i = $('img', f); img.src = i.src; img.alt = i.alt;
+        const fc = $('figcaption', f); cap.textContent = fc ? fc.textContent : '';
+        lb.classList.add('open'); document.body.style.overflow = 'hidden';
+      };
+      f.addEventListener('click', apri);
+      f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+    });
+    const chiudi = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    lb.addEventListener('click', chiudi);
+    addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
+  }
+
+  /* Carosello dei personaggi */
+  const car = $('.carosello');
+  if (car) {
+    const passo = () => { const v = car.querySelector('.volto'); return (v ? v.offsetWidth : 260) + 19; };
+    const p = $('.frecce .prev'), n = $('.frecce .next');
+    if (p) p.addEventListener('click', () => car.scrollBy({ left: -passo(), behavior: 'smooth' }));
+    if (n) n.addEventListener('click', () => car.scrollBy({ left: passo(), behavior: 'smooth' }));
+  }
+
+  /* d20 */
+  const d = $('.d20'), esito = $('.esito');
+  if (d && esito) {
+    const T = EN ? {
+      20: 'Natural 20! A critical hit: even the Ash King takes a step back.',
+      1: 'Critical failure… the blade slips, and the goblins are laughing.',
+      alto: 'Success. The door gives way, the story moves on.',
+      medio: 'By a hair. Luck is on your side, for now.',
+      basso: 'Not enough. Something in the dark has noticed you.'
+    } : {
+      20: 'Venti naturale! Colpo critico: persino il Re Cinereo arretra di un passo.',
+      1: 'Fallimento critico… la lama scivola, e i goblin ridono.',
+      alto: 'Successo. La porta cede, la storia va avanti.',
+      medio: 'Per un soffio. La fortuna è dalla tua parte, per ora.',
+      basso: 'Non basta. Qualcosa nel buio si è accorto di te.'
+    };
+    const val = $('.val', d);
+    let occupato = false;
+    d.addEventListener('click', () => {
+      if (occupato) return; occupato = true;
+      const n = 1 + Math.floor(Math.random() * 20);
+      d.classList.remove('rolla', 'crit', 'fail'); void d.offsetWidth; d.classList.add('rolla');
+      esito.textContent = '…';
+      let k = 0;
+      const giro = setInterval(() => { val.textContent = 1 + Math.floor(Math.random() * 20); if (++k > 12) clearInterval(giro); }, 60);
+      setTimeout(() => {
+        clearInterval(giro); val.textContent = n;
+        if (n === 20) d.classList.add('crit');
+        if (n === 1) d.classList.add('fail');
+        esito.textContent = n === 20 ? T[20] : n === 1 ? T[1] : n >= 14 ? T.alto : n >= 10 ? T.medio : T.basso;
+        occupato = false;
+      }, calmo ? 50 : 900);
+    });
+  }
+
+  $$('.anno').forEach(e => { e.textContent = new Date().getFullYear(); });
 })();

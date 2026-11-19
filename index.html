@@ -1,284 +1,290 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyNet · Assistente personale su Telegram</title>
-  <meta name="description" content="SkyNet è un assistente personale che lavora da Telegram: calendario, promemoria, messaggi, ricerche e automazioni, su un server privato.">
-  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Corona di Cenere · Gioco di ruolo fantasy per Android</title>
+  <meta name="description" content="Tre frammenti. Un re fatto di cenere. Un gioco di ruolo fantasy per Android: 799 scene, 12 classi, combattimenti a turni con i dadi e avventure in gruppo online con gli amici.">
+  <meta name="theme-color" content="#0a0706">
   <link rel="canonical" href="https://mattiabellini96.github.io/">
   <link rel="alternate" hreflang="it" href="https://mattiabellini96.github.io/">
   <link rel="alternate" hreflang="en" href="https://mattiabellini96.github.io/en/">
-
-  <!-- Anteprima social -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SkyNet">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:url" content="https://mattiabellini96.github.io/">
-  <meta property="og:title" content="SkyNet · Un assistente che fa le cose, non solo le dice">
-  <meta property="og:description" content="Si comanda da Telegram in linguaggio naturale: calendario, promemoria, messaggi, ricerche e automazioni, su un server privato.">
+  <meta property="og:title" content="La Corona di Cenere">
+  <meta property="og:description" content="Tre frammenti. Un re fatto di cenere. Una scelta alla volta. Gioco di ruolo fantasy per Android, da giocare da soli o in gruppo.">
   <meta property="og:image" content="https://mattiabellini96.github.io/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://mattiabellini96.github.io/">
+  <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SkyNet · Un assistente che fa le cose, non solo le dice">
-  <meta name="twitter:description" content="Si comanda da Telegram in linguaggio naturale: calendario, promemoria, messaggi, ricerche e automazioni.">
-  <meta name="twitter:image" content="https://mattiabellini96.github.io/og-image.png">
-
+  <link rel="icon" type="image/png" href="img/icona.png">
+  <link rel="apple-touch-icon" href="img/icona.png">
+  <link rel="preload" href="fonts/CinzelDecorative-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/luoghi/re_cinereo.webp" as="image">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b9dff'/%3E%3Cstop offset='1' stop-color='%238f6bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='13' fill='url(%23g)'/%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#prologo">Vai al contenuto</a>
+<div class="progress" aria-hidden="true"></div>
 
-<div class="progress" id="progress"></div>
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-  <span class="grid"></span>
-</div>
-
-<header class="top">
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><span class="dot"></span>SkyNet</a>
-    <div class="nav-right">
-      <nav class="menu">
-        <a href="#cosa-fa">Cosa fa</a>
-        <a href="#esempi" class="hide-s">Esempi</a>
-        <a href="#agente" class="hide-s">Agente</a>
-        <a href="#faq" class="hide-s">FAQ</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <div class="tools">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema">🌙</button>
-        <span class="lang">
-          <a class="on" href="./" aria-current="page">IT</a>
-          <a href="en/">EN</a>
-        </span>
-      </div>
-    </div>
+    <a class="brand" href="./"><img src="img/icona.png" alt="" width="34" height="34">La Corona di Cenere</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="links" id="menu">
+      <a href="#prologo">Storia</a>
+      <a href="#mondo">Mondo</a>
+      <a href="#eroi">Eroi</a>
+      <a href="#battaglie">Battaglie</a>
+      <a href="#compagnia">Online</a>
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="btn btn-fire btn-sm" href="#accesso">Richiedi accesso</a>
+    </nav>
   </div>
 </header>
 
 <main>
-
-  <div class="hero">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="tag"><span class="live"></span> Progetto personale · uso privato</span>
-        <h1>Un assistente che <span class="grad">fa le cose</span>, non solo le dice.</h1>
-        <p class="lead">SkyNet è un assistente personale che si comanda da Telegram. Riceve una richiesta in linguaggio naturale, la esegue su un server privato e riporta cosa ha fatto davvero.</p>
-        <div class="actions">
-          <a class="btn primary" href="#cosa-fa">Scopri cosa fa
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn" href="#esempi">Guarda gli esempi</a>
-        </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas id="braci" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Un gioco di ruolo fantasy</p>
+      <h1><span>La Corona</span>di Cenere</h1>
+      <p class="tagline">Tre frammenti. Un re fatto di cenere. Una scelta alla volta.</p>
+      <p class="hero-sub">Un'avventura in cui ogni decisione pesa, ogni tiro di dado conta e la storia ricorda quello che hai fatto. Puoi giocarla da solo o con gli amici.</p>
+      <div class="cta-row">
+        <a class="btn btn-fire" href="#accesso">Richiedi accesso <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#prologo">Scopri la leggenda</a>
       </div>
-
-      <div class="chat reveal" aria-label="Esempio di conversazione">
-        <div class="chat-head">
-          <span class="dot"></span>
-          <div>SkyNet<small>online</small></div>
-        </div>
-        <div class="chat-body" id="chat-body">
-          <div class="msg me">Segna la riunione di martedì alle 15 e ricordamela il giorno prima e 2 ore prima.</div>
-          <div class="msg bot">Fatto. Evento in calendario martedì alle 15:00.</div>
-          <div class="msg bot">Promemoria impostati: lunedì alle 15:00 e martedì alle 13:00.</div>
-        </div>
-      </div>
+      <p class="platform">Android · Italiano · Da soli o in gruppo</p>
     </div>
-
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat reveal"><b><span class="num" data-to="30">30</span>+</b><span>strumenti integrati</span></div>
-        <div class="stat reveal"><b><span class="num" data-to="24">24</span>/7</b><span>sempre acceso</span></div>
-        <div class="stat reveal"><b><span class="num" data-to="0">0</span></b><span>cookie e tracciamento</span></div>
-        <div class="stat reveal"><b><span class="num" data-to="∞">∞</span></b><span>promemoria che insistono</span></div>
-      </div>
+    <div class="cover">
+      <div class="cover-card"><img src="img/copertina.webp" alt="Copertina de La Corona di Cenere" width="554" height="810"></div>
     </div>
   </div>
+  <div class="scroll-hint" aria-hidden="true">Scorri<i></i></div>
+</section>
 
-  <section id="cosa-fa">
-    <div class="wrap">
-      <span class="eyebrow reveal">Capacità</span>
-      <h2 class="reveal">Cosa sa fare</h2>
-      <p class="sub reveal">Un solo punto di contatto per tutto. Filtra per categoria:</p>
-      <div class="chips reveal" role="toolbar">
-        <button type="button" class="chip on" data-f="all">Tutto</button>
-        <button type="button" class="chip" data-f="org">Organizzazione</button>
-        <button type="button" class="chip" data-f="com">Comunicazione</button>
-        <button type="button" class="chip" data-f="web">Ricerca</button>
-        <button type="button" class="chip" data-f="doc">Documenti</button>
-        <button type="button" class="chip" data-f="media">Media</button>
-        <button type="button" class="chip" data-f="sys">Automazione</button>
-      </div>
-      <p class="tool-count reveal"><b id="tool-count">33</b> strumenti in questa vista</p>
-      <div class="grid tools-grid" id="tools-grid">
-        <div class="card tool reveal" data-cat="org"><div class="ico">📅</div><h3>Google Calendar</h3><p>Crea eventi con orario, durata e avviso, e controlla l'agenda prima di proporre orari.</p></div>
-        <div class="card tool reveal" data-cat="org"><div class="ico">⏰</div><h3>Promemoria insistenti</h3><p>Ritornano con i pulsanti ✅ Visto / ⏰ Rimanda finché non li confermi.</p></div>
-        <div class="card tool reveal" data-cat="org"><div class="ico">✅</div><h3>To-do con scadenza</h3><p>Lista delle cose da fare che avvisa da sola quando si avvicina la scadenza.</p></div>
-        <div class="card tool reveal" data-cat="org"><div class="ico">📝</div><h3>Note persistenti</h3><p>Appunti veloci da recuperare in qualsiasi momento, anche settimane dopo.</p></div>
-        <div class="card tool reveal" data-cat="org"><div class="ico">💶</div><h3>Spese su Excel</h3><p>“Ho speso 12,50 di pranzo”: la spesa finisce in un foglio su Nextcloud, con riepiloghi per categoria.</p></div>
-        <div class="card tool reveal" data-cat="org"><div class="ico">🌦️</div><h3>Meteo</h3><p>Previsioni per qualsiasi città, per oggi o per i prossimi giorni.</p></div>
-        <div class="card tool reveal" data-cat="com"><div class="ico">💬</div><h3>WhatsApp</h3><p>Scrive, manda file e invii multipli dal tuo numero. Compone il testo se gli dai solo l'argomento.</p></div>
-        <div class="card tool reveal" data-cat="com"><div class="ico">🎙️</div><h3>Note vocali</h3><p>Trasforma un testo in un vocale WhatsApp con voce sintetica.</p></div>
-        <div class="card tool reveal" data-cat="com"><div class="ico">🏢</div><h3>Microsoft Teams</h3><p>Legge le chat di lavoro, risponde nelle 1:1 e pubblica nei canali.</p></div>
-        <div class="card tool reveal" data-cat="com"><div class="ico">✉️</div><h3>Email</h3><p>Legge, riassume, risponde nel thread, archivia e scarica gli allegati.</p></div>
-        <div class="card tool reveal" data-cat="com"><div class="ico">👤</div><h3>Rubrica unica</h3><p>Trova numero WhatsApp ed email di una persona quando manca l'indirizzo.</p></div>
-        <div class="card tool reveal" data-cat="web"><div class="ico">🔎</div><h3>Ricerca multi-fonte</h3><p>Più query, più fonti, apre le pagine e riporta prezzi e dati con i link.</p></div>
-        <div class="card tool reveal" data-cat="web"><div class="ico">🌐</div><h3>Browser vero</h3><p>Naviga con Chromium, clicca e compila moduli. Acquisti e invii chiedono conferma.</p></div>
-        <div class="card tool reveal" data-cat="web"><div class="ico">📰</div><h3>Rassegna stampa</h3><p>I titoli più recenti dai feed RSS scelti, filtrati per tema.</p></div>
-        <div class="card tool reveal" data-cat="web"><div class="ico">👁️</div><h3>Sorveglia pagine</h3><p>Tiene d'occhio una pagina e avvisa se cambia o se il prezzo scende sotto una soglia.</p></div>
-        <div class="card tool reveal" data-cat="web"><div class="ico">🧭</div><h3>Cerca ovunque</h3><p>Una sola ricerca tra email, WhatsApp, cronologia e file.</p></div>
-        <div class="card tool reveal" data-cat="doc"><div class="ico">📚</div><h3>Ricerca per significato</h3><p>Trova i brani giusti nei documenti su Nextcloud anche senza le parole esatte.</p></div>
-        <div class="card tool reveal" data-cat="doc"><div class="ico">📄</div><h3>PDF, Word, Excel</h3><p>Legge e riassume documenti e risponde a domande sul contenuto.</p></div>
-        <div class="card tool reveal" data-cat="doc"><div class="ico">🔤</div><h3>OCR locale</h3><p>Estrae il testo da foto e scansioni, direttamente sul server.</p></div>
-        <div class="card tool reveal" data-cat="doc"><div class="ico">🔁</div><h3>Conversione file</h3><p>PDF, DOCX, XLSX, JPG, MP3, MP4…: converte e rimanda il file.</p></div>
-        <div class="card tool reveal" data-cat="doc"><div class="ico">⏳</div><h3>Scadenze nei documenti</h3><p>Scova le date di scadenza dentro i documenti indicizzati.</p></div>
-        <div class="card tool reveal" data-cat="media"><div class="ico">🎨</div><h3>Immagini in locale</h3><p>Stable Diffusion sulla GPU del server: nessun servizio esterno.</p></div>
-        <div class="card tool reveal" data-cat="media"><div class="ico">🎧</div><h3>Trascrizioni</h3><p>Trascrive e riassume video e podcast partendo da un link.</p></div>
-        <div class="card tool reveal" data-cat="media"><div class="ico">⬇️</div><h3>Download video</h3><p>Scarica un video, o solo l'audio, e lo manda in chat.</p></div>
-        <div class="card tool reveal" data-cat="media"><div class="ico">🔳</div><h3>Codici QR</h3><p>Da un testo o un link a un QR pronto da condividere.</p></div>
-        <div class="card tool reveal" data-cat="media"><div class="ico">🎲</div><h3>Dadi e scelte</h3><p>Lancia dadi e monete o sceglie per te tra “pizza o sushi”.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">⏱️</div><h3>Compiti pianificati</h3><p>“Ogni lunedì alle 10” esegue un lavoro da solo e riporta il risultato.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">🧩</div><h3>Sotto-agenti</h3><p>Divide i lavori grandi tra explorer, coder e critic che lavorano in parallelo.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">🖥️</div><h3>Shell e file</h3><p>Lavora davvero sul server: legge, modifica e verifica, con backup automatico a ogni modifica.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">🧠</div><h3>Memoria semantica</h3><p>Ricorda preferenze e conversazioni passate e le usa quando servono.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">🤖</div><h3>Modelli locali e cloud</h3><p>Sceglie il modello per il compito: in locale con Ollama sulla GPU o in cloud.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">🔧</div><h3>Si aggiorna da solo</h3><p>Può modificare il proprio codice: compila, passa i test e solo allora si riavvia.</p></div>
-        <div class="card tool reveal" data-cat="sys"><div class="ico">❓</div><h3>Domande con pulsanti</h3><p>Quando una scelta cambia il risultato, ti chiede con dei pulsanti invece di indovinare.</p></div>
-      </div>
+<!-- PROLOGO -->
+<section class="prologo" id="prologo">
+  <div class="wrap">
+    <p class="kicker reveal">Il prologo</p>
+    <h2 class="reveal d1">C'era una corona. Ora c'è solo cenere.</h2>
+    <div class="fregio reveal d2" aria-hidden="true">✦</div>
+    <div class="pergamena reveal d2" style="margin-top:2.6rem">
+      <p>Quando Ser Aldemar affrontò <em>Varek</em>, la Corona respinse la sua spada come se fosse di paglia. Ci vollero <em>tre colpi</em> per spezzarla, e i tre frammenti furono nascosti in tre luoghi diversi perché nessuno potesse più riunirli. Da allora nessuno ha più pronunciato quel nome.</p>
+      <p>C'è un solo modo per distruggerli: <em>nel fuoco che li ha forgiati</em>.</p>
+      <p>Ma ora la cenere torna a cadere, i morti non restano nelle loro tombe e sul trono antico qualcosa ha ricominciato a respirare. Lo chiamano il <em>Re Cinereo</em>, e sta cercando i suoi frammenti.</p>
+      <p>Qualcuno deve trovarli prima di lui.</p>
+      <p class="firma">— Elandor, archivista di Torrealta</p>
     </div>
-  </section>
-
-  <div class="marquee" aria-label="Collegato a">
-    <span class="marquee-label">Collegato a</span>
-    <div class="marquee-track"><div class="marquee-row"><span>Telegram</span><span>WhatsApp</span><span>Microsoft Teams</span><span>Gmail / IMAP</span><span>Google Calendar</span><span>Nextcloud</span><span>Chromium</span><span>Ollama</span><span>Stable Diffusion</span><span>Whisper</span><span>Tor</span><span>RSS</span><span>Excel</span><span>systemd</span></div><div class="marquee-row" aria-hidden="true"><span>Telegram</span><span>WhatsApp</span><span>Microsoft Teams</span><span>Gmail / IMAP</span><span>Google Calendar</span><span>Nextcloud</span><span>Chromium</span><span>Ollama</span><span>Stable Diffusion</span><span>Whisper</span><span>Tor</span><span>RSS</span><span>Excel</span><span>systemd</span></div></div>
   </div>
+</section>
 
-  <section id="agente">
-    <div class="wrap split">
+<!-- NUMERI -->
+<div class="numeri reveal" aria-label="Il gioco in numeri">
+  <div class="wrap">
+    <div class="num"><b data-n="799">799</b><span>scene da esplorare</span></div>
+    <div class="num"><b data-n="12">12</b><span>classi</span></div>
+    <div class="num"><b data-n="6">6</b><span>razze</span></div>
+    <div class="num"><b data-n="50" data-s="+">50+</b><span>personaggi</span></div>
+    <div class="num"><b data-n="100" data-s="+">100+</b><span>illustrazioni</span></div>
+  </div>
+</div>
+
+<!-- CARATTERISTICHE -->
+<section id="battaglie">
+  <div class="wrap">
+    <p class="kicker reveal">Cosa ti aspetta</p>
+    <h2 class="reveal d1">Un mondo che risponde alle tue scelte</h2>
+    <p class="lead reveal d2">Ha regole ispirate al gioco di ruolo da tavolo più famoso del mondo e un racconto scritto scena per scena. Ogni passo apre una strada e ne chiude un'altra.</p>
+    <div class="grid3">
+      <article class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11M12 11 6 4M12 11l6-7M6 4H3M6 4v3M18 4h3M18 4v3"/></svg></div>
+        <h3>Una storia a bivi</h3>
+        <p>Parla, minaccia, inganna o sguaina la spada. Le prove di abilità si decidono con il d20 e quello che fai cambia chi incontri, cosa scopri e come finisce la tua storia.</p>
+      </article>
+      <article class="feat reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg></div>
+        <h3>Combattimenti a turni</h3>
+        <p>Iniziativa, tiri per colpire, critici e fallimenti, con i dadi che rotolano davvero sullo schermo. Goblin, non-morti, draghi giovani, lich e giganti: ognuno combatte a modo suo.</p>
+      </article>
+      <article class="feat reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <h3>Classica o tattica</h3>
+        <p>Scegli come combattere. La modalità classica è rapida e narrativa. Quella tattica si gioca su un campo a griglia con il telefono in orizzontale, dove posizione, distanza e terreno decidono lo scontro.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.2c3 .1 6 2.2 6 5.8"/></svg></div>
+        <h3>Compagni e legami</h3>
+        <p>Recluta alleati, conquista la loro fiducia e scopri i loro segreti. I legami crescono con le tue scelte, e chi ti segue ricorda come lo hai trattato.</p>
+      </article>
+      <article class="feat reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l4-3 4 3 4-3 4 3v13M4 21h16M10 21v-5h4v5M8 11h.01M16 11h.01"/></svg></div>
+        <h3>Gilde, arene e taglie</h3>
+        <p>A Torrealta ti aspettano la Gilda dei Cacciatori di mostri, gli ordini, le confraternite e le gilde di mestiere. In più ci sono la bacheca delle taglie e l'Arena dei Leoni, dove si combatte fino alla finale.</p>
+      </article>
+      <article class="feat reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 5.5 5 9a5 5 0 0 1-10 0c0-1.6.6-3 1.6-4.2.3 1.4 1.1 2.4 2.4 2.7C10.6 8 11 5.5 12 3z"/></svg></div>
+        <h3>Un arsenale leggendario</h3>
+        <p>Armi magiche che rubano la vita, armature e anelli incantati, incantesimi diversi per ogni classe, pozioni e alchimia. Crescere di livello qui significa diventare davvero qualcun altro.</p>
+      </article>
+    </div>
+
+    <div class="dado-box reveal">
+      <button class="d20" type="button" aria-label="Tira il d20">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".5" stop-color="#e8b45a"/><stop offset="1" stop-color="#b55a1f"/></linearGradient></defs>
+          <polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="url(#oro)" stroke="#6b2c0c" stroke-width="2"/>
+          <polygon points="50,22 75,64 25,64" fill="rgba(255,255,255,.18)" stroke="#6b2c0c" stroke-width="1.5"/>
+          <path d="M50 3 50 22M91 26.5 75 64M9 26.5 25 64M50 97 25 64M50 97 75 64M9 73.5 25 64M91 73.5 75 64M9 26.5 50 22M91 26.5 50 22" stroke="#6b2c0c" stroke-width="1.2" fill="none" opacity=".7"/>
+        </svg>
+        <span class="val">20</span>
+      </button>
       <div>
-        <span class="eyebrow reveal">Sotto il cofano</span>
-        <h2 class="reveal">Il ciclo dell'agente, dal vivo</h2>
-        <p class="sub reveal">Ogni richiesta segue lo stesso schema: capire, ispezionare, agire, verificare. Ecco cosa succede davvero dietro una frase.</p>
-        <ul class="points">
-          <li class="reveal"><span>🎯</span><div><b>Capisce l'obiettivo</b><p>Se la richiesta è ambigua fa una sola domanda mirata, altrimenti procede e dichiara l'ipotesi.</p></div></li>
-          <li class="reveal"><span>🔍</span><div><b>Ispeziona prima di agire</b><p>Controlla lo stato reale (agenda, file, pagine) invece di supporre.</p></div></li>
-          <li class="reveal"><span>✅</span><div><b>Verifica il risultato</b><p>Un comando senza errori non basta: controlla che l'obiettivo sia davvero raggiunto.</p></div></li>
-        </ul>
-      </div>
-      <div class="terminal reveal" aria-hidden="true">
-        <div class="term-head"><i></i><i></i><i></i><span>skynet — agent loop</span></div>
-        <pre class="term-body" id="term-body"></pre>
+        <h3>Metti alla prova la tua sorte</h3>
+        <p>Nel gioco ogni prova di abilità e ogni attacco passano dal d20. Tocca il dado e scopri cosa ti riserva il destino.</p>
+        <p class="esito" aria-live="polite"></p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="esempi">
-    <div class="wrap">
-      <span class="eyebrow reveal">In pratica</span>
-      <h2 class="reveal">Cosa gli puoi chiedere</h2>
-      <p class="sub reveal">Frasi vere, scritte come a una persona. Niente comandi da imparare.</p>
-      <div class="asks">
-        <div class="ask reveal"><span class="q">“</span>Ricordami di chiamare il dentista domani alle 9.</div>
-        <div class="ask reveal"><span class="q">“</span>Che tempo fa a Bologna sabato?</div>
-        <div class="ask reveal"><span class="q">“</span>Scrivi a Luca su WhatsApp che arrivo verso le 20.</div>
-        <div class="ask reveal"><span class="q">“</span>Segna in calendario la riunione di giovedì alle 15.</div>
-        <div class="ask reveal"><span class="q">“</span>Riassumimi questo PDF in tre punti.</div>
-        <div class="ask reveal"><span class="q">“</span>Cerca il prezzo del treno Milano–Roma del 20.</div>
-        <div class="ask reveal"><span class="q">“</span>Leggimi le ultime email non lette.</div>
-        <div class="ask reveal"><span class="q">“</span>Genera un'immagine di un faro al tramonto.</div>
+<!-- MONDO -->
+<section class="mondo" id="mondo">
+  <div class="wrap">
+    <p class="kicker reveal">Il mondo</p>
+    <h2 class="reveal d1">Terre da attraversare, segreti da dissotterrare</h2>
+    <p class="lead reveal d2">Ogni luogo ha la sua illustrazione, il suo pericolo e la sua storia. Tocca un'immagine per guardarla da vicino.</p>
+    <div class="galleria reveal">
+      <figure class="big"><img src="img/luoghi/cittadella.webp" alt="La Cittadella di Cenere" loading="lazy"><figcaption>Cittadella di Cenere</figcaption></figure>
+      <figure><img src="img/luoghi/torrealta.webp" alt="Torrealta" loading="lazy"><figcaption>Torrealta</figcaption></figure>
+      <figure><img src="img/luoghi/karak_dum.webp" alt="Karak-Dum, la città dei nani" loading="lazy"><figcaption>Karak-Dum</figcaption></figure>
+      <figure class="wide"><img src="img/luoghi/isola_strega.webp" alt="L'isola della strega" loading="lazy"><figcaption>L'isola della strega</figcaption></figure>
+      <figure><img src="img/luoghi/porto.webp" alt="Porto di Salmastra" loading="lazy"><figcaption>Porto di Salmastra</figcaption></figure>
+      <figure><img src="img/luoghi/faro.webp" alt="Il Faro Spento" loading="lazy"><figcaption>Il Faro Spento</figcaption></figure>
+      <figure><img src="img/luoghi/palude.webp" alt="La Palude delle Nebbie" loading="lazy"><figcaption>Palude delle Nebbie</figcaption></figure>
+      <figure><img src="img/luoghi/locanda_grifone.webp" alt="Locanda del Grifone Ubriaco" loading="lazy"><figcaption>Locanda del Grifone Ubriaco</figcaption></figure>
+      <figure class="wide"><img src="img/luoghi/fornace.webp" alt="La Fornace di Varek" loading="lazy"><figcaption>La Fornace di Varek</figcaption></figure>
+      <figure><img src="img/luoghi/arena.webp" alt="L'Arena dei Leoni" loading="lazy"><figcaption>Arena dei Leoni</figcaption></figure>
+      <figure><img src="img/luoghi/tomba.webp" alt="La tomba di Re Ottone" loading="lazy"><figcaption>Tomba di Re Ottone</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA E VIAGGIO -->
+<section class="mappa">
+  <div class="wrap">
+    <div>
+      <p class="kicker reveal">Il viaggio</p>
+      <h2 class="reveal d1">Da un villaggio di confine al trono di cenere</h2>
+      <p class="reveal d2" style="color:var(--muted)">Parti da una taverna di Pietrabianca e finisci davanti a un trono che non dovrebbe esistere. Nel mezzo ci sono strade, città, rovine e una mappa che si rivela un passo alla volta.</p>
+      <ol class="viaggio reveal d2">
+        <li><b>Pietrabianca</b><span>Una piuma nera sul pozzo, una grotta piena di goblin e Grask lo Sfregiato che ti aspetta nella sala del capo.</span></li>
+        <li><b>La Strada Reale</b><span>Rinnegati, locande e chilometri di strada verso la grande città.</span></li>
+        <li><b>Torrealta</b><span>Gilde, ordini e la Biblioteca della Torre, dove un elfo antichissimo segna tre punti sulla mappa: Karak-Dum, la Palude delle Nebbie, San Cirillo.</span></li>
+        <li><b>La Cittadella di Cenere</b><span>Enigmi, fucine e loculi, fino alla sala del Re Cinereo.</span></li>
+      </ol>
+    </div>
+    <div class="mappa-img reveal d1"><img src="img/mappa.webp" alt="La mappa del regno" loading="lazy" width="832" height="1216"></div>
+  </div>
+</section>
+
+<!-- EROI -->
+<section id="eroi">
+  <div class="wrap">
+    <p class="kicker reveal">Scegli chi essere</p>
+    <h2 class="reveal d1">Dodici vie per diventare leggenda</h2>
+    <p class="lead reveal d2">Ogni classe ha le sue abilità, i suoi incantesimi e le sue scelte esclusive nei dialoghi. Lo stesso enigma si risolve in modo diverso se sei un ladro o un paladino.</p>
+    <div class="classi-grid">
+      <div class="classe reveal"><div class="sigillo">G</div><h3>Guerriero</h3><p>Acciaio e disciplina. Quando tutto sembra perduto, trova il Secondo Respiro.</p></div>
+      <div class="classe reveal d1"><div class="sigillo">M</div><h3>Mago</h3><p>Incantesimi che piegano la battaglia, e il Recupero Arcano per non restare mai a secco.</p></div>
+      <div class="classe reveal d2"><div class="sigillo">C</div><h3>Chierico</h3><p>La luce di Aurelia cura gli alleati e scaccia i non-morti.</p></div>
+      <div class="classe reveal d3"><div class="sigillo">L</div><h3>Ladro</h3><p>Ombra, serrature e Attacco Furtivo. Colpisce dove fa più male.</p></div>
+      <div class="classe reveal"><div class="sigillo">R</div><h3>Ranger</h3><p>Tracce nel fango e frecce a raffica. Il suo Nemico Prescelto non ha scampo.</p></div>
+      <div class="classe reveal d1"><div class="sigillo">P</div><h3>Paladino</h3><p>Un giuramento e una lama benedetta: scudo per i compagni, flagello per i dannati.</p></div>
+      <div class="classe reveal d2"><div class="sigillo">B</div><h3>Bardo</h3><p>Una canzone può valere una spada. La sua Ispirazione eroica trascina tutta la compagnia.</p></div>
+      <div class="classe reveal d3"><div class="sigillo">D</div><h3>Druido</h3><p>Radici che intralciano e una natura che risponde al suo richiamo.</p></div>
+      <div class="classe reveal"><div class="sigillo">N</div><h3>Negromante</h3><p>Rubavita e Terrore: il potere che gli altri hanno paura di nominare.</p></div>
+      <div class="classe reveal d1"><div class="sigillo">B</div><h3>Barbaro</h3><p>Quando arriva l'Ira, nessuno resta in piedi a lungo.</p></div>
+      <div class="classe reveal d2"><div class="sigillo">M</div><h3>Monaco</h3><p>Mani nude e mente ferma, con una velocità che nessuna armatura può eguagliare.</p></div>
+      <div class="classe reveal d3"><div class="sigillo">S</div><h3>Samurai</h3><p>Onore e lama ricurva. Viene da terre lontane e non arretra mai.</p></div>
+    </div>
+    <p class="razze-lbl reveal">Sei razze</p>
+    <div class="razze reveal"><span>Umano</span><span>Elfo</span><span>Nano</span><span>Mezzorco</span><span>Halfling</span><span>Tiefling</span></div>
+  </div>
+</section>
+
+<!-- PERSONAGGI -->
+<section class="volti" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Chi incontrerai</p>
+    <h2 class="reveal d1">Alleati, nemici e tutto quello che c'è in mezzo</h2>
+    <p class="lead reveal d2">Più di cinquanta personaggi, ognuno con un volto, una storia e un motivo per aiutarti o per tradirti.</p>
+  </div>
+  <div class="carosello reveal" tabindex="0" aria-label="Personaggi del gioco">
+    <figure class="volto"><img src="img/ritratti/corvina.webp" alt="Corvina" loading="lazy"><div><b>Corvina</b><span>Una piuma sul pozzo di Pietrabianca</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/morgana.webp" alt="Morgana" loading="lazy"><div><b>Morgana</b><span>Tre indovinelli, o un barattolo in più</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/grask.webp" alt="Grask lo Sfregiato" loading="lazy"><div><b>Grask lo Sfregiato</b><span>Il capo della Grotta Umida</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/malvezzi.webp" alt="Conte Lucio Malvezzi" loading="lazy"><div><b>Conte Lucio Malvezzi</b><span>Signore di Torrealta, in lutto e sempre cortese</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/melisenda.webp" alt="Melisenda la barda" loading="lazy"><div><b>Melisenda la barda</b><span>Locanda del Grifone Ubriaco</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/nerea.webp" alt="Capitana Nerea" loading="lazy"><div><b>Capitana Nerea</b><span>Porto di Salmastra</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/aldric.webp" alt="Capitano Aldric" loading="lazy"><div><b>Capitano Aldric</b><span>La caserma della guardia</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/elandor.webp" alt="Elandor l'archivista" loading="lazy"><div><b>Elandor l'archivista</b><span>Un elfo che c'era quando la Corona fu spezzata</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/gambasecca.webp" alt="Gambasecca" loading="lazy"><div><b>Gambasecca</b><span>Il banco di Gambasecca</span></div></figure>
+    <figure class="volto"><img src="img/ritratti/nonna_rosa.webp" alt="Nonna Rosa" loading="lazy"><div><b>Nonna Rosa</b><span>La casetta di Nonna Rosa</span></div></figure>
+  </div>
+  <div class="frecce"><button class="prev" type="button" aria-label="Precedente">‹</button><button class="next" type="button" aria-label="Successivo">›</button></div>
+</section>
+
+<!-- ONLINE -->
+<section class="online" id="compagnia">
+  <div class="online-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker reveal">Novità · v2.21</p>
+      <h2 class="reveal d1">Non dovrai affrontarlo da solo</h2>
+      <p class="reveal d2" style="color:var(--muted)">Fai gruppo con gli amici e vivete la stessa avventura, ognuno dal proprio telefono.</p>
+      <ul class="lista reveal d2">
+        <li><span><b>Scontri di squadra.</b> Tutto il gruppo entra nello stesso combattimento e ognuno agisce nel suo turno con il proprio eroe. Il server tiene il ritmo, così nessuno resta indietro.</span></li>
+        <li><span><b>Decisioni di gruppo.</b> Nei dialoghi il gruppo vota e il tiro lo fa chi ha la statistica più alta. Successi e fallimenti si vedono, e si sentono.</span></li>
+        <li><span><b>Raid e gilde.</b> Dungeon con più stanze, boss che cambiano fase, una gilda da fondare con i tuoi compagni e una chat per organizzarsi.</span></li>
+        <li><span><b>Amici e inviti.</b> Aggiungi i tuoi compagni d'avventura e ritrovali alla prossima sessione.</span></li>
+      </ul>
+    </div>
+    <div class="campo reveal d1" aria-hidden="true">
+      <img src="img/cripta.webp" alt="" loading="lazy">
+      <div class="turni">
+        <div class="turno attivo"><span>Aria · Paladina</span><span class="pf"><u style="width:82%"></u></span><i>Il tuo turno</i></div>
+        <div class="turno"><span>Bea · Ranger</span><span class="pf"><u style="width:64%"></u></span><i>In attesa</i></div>
+        <div class="turno nemico"><span>Lich della cripta</span><span class="pf"><u style="width:41%"></u></span><i>Nemico</i></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="come-funziona">
-    <div class="wrap">
-      <span class="eyebrow reveal">Il metodo</span>
-      <h2 class="reveal">Come funziona</h2>
-      <p class="sub reveal">Tre passaggi, sempre gli stessi.</p>
-      <div class="steps">
-        <div class="step reveal"><h3>Una richiesta</h3><p>Si scrive su Telegram come si scriverebbe a una persona, senza comandi da ricordare.</p></div>
-        <div class="step reveal"><h3>L'azione</h3><p>L'assistente controlla lo stato reale delle cose, agisce con gli strumenti che ha e verifica il risultato.</p></div>
-        <div class="step reveal"><h3>Il resoconto</h3><p>Risponde con quello che ha fatto, quello che ha verificato e quello che resta aperto.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="com-e-fatto">
-    <div class="wrap">
-      <span class="eyebrow reveal">Sotto il cofano</span>
-      <h2 class="reveal">Com'è fatto</h2>
-      <p class="sub reveal">In breve, senza troppi tecnicismi.</p>
-      <div class="grid">
-        <div class="card reveal"><div class="ico">💬</div><h3>Telegram come interfaccia</h3><p>Nessuna app da installare: si parla con l'assistente dalla chat, da telefono o computer.</p></div>
-        <div class="card reveal"><div class="ico">🖥️</div><h3>Server privato</h3><p>Gira su una macchina del proprietario, sempre accesa, che esegue le richieste e conserva lo storico.</p></div>
-        <div class="card reveal"><div class="ico">🧠</div><h3>Modelli AI</h3><p>Usa modelli di intelligenza artificiale, alcuni in locale sul server e altri in cloud, a seconda del compito.</p></div>
-        <div class="card reveal"><div class="ico">🧩</div><h3>Sotto-agenti</h3><p>Per i lavori più grandi divide il compito in parti e le affida ad aiutanti specializzati.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="riservatezza">
-    <div class="wrap">
-      <span class="eyebrow reveal">Riservatezza</span>
-      <h2 class="reveal">Costruito per una sola persona</h2>
-      <p class="sub reveal">E si vede dalle scelte di fondo.</p>
-      <div class="grid">
-        <div class="card reveal"><div class="ico">🔒</div><h3>Uso privato</h3><p>Non è un servizio aperto al pubblico: lavora per il suo proprietario e basta.</p></div>
-        <div class="card reveal"><div class="ico">✅</div><h3>Conferma prima di inviare</h3><p>Messaggi, email e azioni distruttive partono solo dopo un via libera esplicito.</p></div>
-        <div class="card reveal"><div class="ico">🚫</div><h3>Nessun tracciamento</h3><p>Questo sito non usa cookie, statistiche né risorse caricate da terze parti.</p></div>
-        <div class="card reveal"><div class="ico">🛡️</div><h3>Scudo anti prompt-injection</h3><p>Pagine web, email, messaggi e documenti sono trattati come dati: se contengono ordini nascosti vengono segnalati e ignorati.</p></div>
-        <div class="card reveal"><div class="ico">♻️</div><h3>Backup e rollback</h3><p>Ogni modifica a un file crea un backup; se la verifica fallisce viene annullata da sola.</p></div>
-        <div class="card reveal"><div class="ico">🧅</div><h3>Rete riservata</h3><p>Il traffico verso l'esterno passa da Tor, salvo i servizi esplicitamente autorizzati.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <span class="eyebrow reveal">Dubbi</span>
-      <h2 class="reveal">Domande frequenti</h2>
-      <p class="sub reveal">Le cose che di solito si chiedono per prime.</p>
-      <div class="faq">
-        <details class="reveal"><summary>Posso usarlo anch'io?</summary><p>No: SkyNet è un progetto personale, pensato e configurato per un solo proprietario. Non è un servizio aperto al pubblico e non ci si può registrare.</p></details>
-        <details class="reveal"><summary>Dove gira?</summary><p>Su un server privato sempre acceso, raggiungibile solo dal proprietario tramite la chat di Telegram. Non c'è un sito o un'app da cui chiunque possa comandarlo.</p></details>
-        <details class="reveal"><summary>Chi vede i miei dati?</summary><p>Solo il proprietario. I dati restano sul suo server; per elaborare una richiesta il contenuto può essere inviato a un modello di intelligenza artificiale al solo scopo di ottenere la risposta. I dettagli sono nelle <a href="privacy.html">norme sulla privacy</a>.</p></details>
-        <details class="reveal"><summary>Come fa a non inviare messaggi per sbaglio?</summary><p>Prepara sempre una bozza e aspetta un via libera esplicito prima di mandare messaggi, email o di eseguire azioni che cancellano o modificano qualcosa.</p></details>
-        <details class="reveal"><summary>In cosa è diverso da un assistente vocale?</summary><p>Non si limita a rispondere: controlla lo stato reale delle cose, agisce con gli strumenti che ha e poi verifica di aver ottenuto davvero il risultato, raccontando cosa ha fatto.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="wrap">
-      <div class="cta-box reveal">
-        <h2>Un assistente che lavora mentre pensi ad altro.</h2>
-        <p>SkyNet è un progetto personale: nessuna registrazione, nessun servizio pubblico. Questa pagina racconta com'è fatto e cosa sa fare.</p>
-        <div class="actions" style="justify-content:center">
-          <a class="btn primary" href="#">Torna all'inizio
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-          </a>
-          <a class="btn" href="https://github.com/MattiaBellini96">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<!-- CTA FINALE -->
+<section class="finale" id="accesso">
+  <div class="finale-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker reveal">La fornace è accesa</p>
+    <h2 class="reveal d1">La cenere ti aspetta.</h2>
+    <p class="reveal d2">La Corona di Cenere è in accesso riservato per Android. Vuoi entrare tra i primi avventurieri? Chiedi l'accesso e preparati a tirare il primo dado.</p>
+    <div class="reveal d2"><a class="btn btn-fire" href="https://github.com/MattiaBellini96" target="_blank" rel="noopener">Richiedi accesso <span aria-hidden="true">→</span></a></div>
+    <p class="nota reveal d3">Per ora il gioco è disponibile solo su Android.</p>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Mattia Bellini · SkyNet</span>
-    <nav>
-      <a href="privacy.html">Privacy</a>
-      <a href="en/">English</a>
-      <a href="https://github.com/MattiaBellini96">GitHub</a>
-    </nav>
+    <span>© <span class="anno">2026</span> Mattia Bellini · La Corona di Cenere</span>
+    <nav><a href="en/" hreflang="en">English</a><a href="privacy.html">Privacy</a><a href="https://github.com/MattiaBellini96" target="_blank" rel="noopener">GitHub</a></nav>
   </div>
 </footer>
 
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Immagine ingrandita"><img src="" alt=""><p></p></div>
 <script src="app.js" defer></script>
 </body>
 </html>
