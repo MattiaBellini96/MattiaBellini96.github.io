@@ -7,12 +7,16 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* NAV: sfondo dopo lo scroll, barra di avanzamento, menu mobile */
-  const nav = $('.nav'), bar = $('.progress'), heroBg = $('.hero-bg');
+  const nav = $('.nav'), bar = $('.progress'), heroBg = $('.hero-bg'), cits = $$('.citazione-bg');
   const onScroll = () => {
     const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
     if (nav) nav.classList.toggle('solid', y > 40);
     if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
     if (heroBg && !calmo && y < innerHeight * 1.2) heroBg.style.transform = `scale(1.08) translateY(${y * 0.25}px)`;
+    if (!calmo) for (const c of cits) {
+      const r = c.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) c.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.18}px)`;
+    }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const burger = $('.burger'), links = $('.links');
@@ -22,6 +26,31 @@
       burger.setAttribute('aria-expanded', o); burger.textContent = o ? '✕' : '☰';
     });
     $$('a', links).forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); burger.textContent = '☰'; burger.setAttribute('aria-expanded', false); }));
+  }
+
+  /* Voce di menu attiva mentre si scorre */
+  const voci = $$('.links a[href^="#"]');
+  if (voci.length && 'IntersectionObserver' in window) {
+    const perId = new Map(voci.map(a => [a.getAttribute('href').slice(1), a]));
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      const a = perId.get(e.target.id);
+      if (a && e.isIntersecting) { voci.forEach(v => v.classList.remove('attiva')); a.classList.add('attiva'); }
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    perId.forEach((a, id) => { const s = document.getElementById(id); if (s) so.observe(s); });
+  }
+
+  /* Lume che segue il cursore (solo con mouse) */
+  if (!calmo && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const l = document.createElement('div'); l.className = 'lume'; document.body.appendChild(l);
+    let tx = 0, ty = 0, x = 0, y = 0, acceso = false;
+    addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      if (!acceso) { acceso = true; x = tx; y = ty; l.classList.add('on'); }
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => l.classList.remove('on'));
+    document.documentElement.addEventListener('mouseenter', () => { if (acceso) l.classList.add('on'); });
+    const segui = () => { x += (tx - x) * 0.12; y += (ty - y) * 0.12; l.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(segui); };
+    requestAnimationFrame(segui);
   }
 
   /* Rivelazione delle sezioni e contatori */
@@ -53,12 +82,16 @@
   if (cv && !calmo) {
     const ctx = cv.getContext('2d');
     let W, H, dpr, braci = [];
-    const nuova = (iniz) => ({
-      x: Math.random() * W, y: iniz ? Math.random() * H : H + 10,
-      r: Math.random() * 2.2 + 0.4, vy: Math.random() * 0.7 + 0.25,
-      vx: (Math.random() - 0.5) * 0.3, fase: Math.random() * 6.28,
-      vita: Math.random() * 0.5 + 0.5, hue: 18 + Math.random() * 26
-    });
+    const nuova = (iniz) => {
+      const cenere = Math.random() < 0.3;   // fiocchi di cenere che scendono, oltre alle braci che salgono
+      return {
+        cenere, x: Math.random() * W, y: iniz ? Math.random() * H : (cenere ? -10 : H + 10),
+        r: cenere ? Math.random() * 1.4 + 0.6 : Math.random() * 2.2 + 0.4,
+        vy: cenere ? -(Math.random() * 0.3 + 0.12) : Math.random() * 0.7 + 0.25,
+        vx: (Math.random() - 0.5) * 0.3, fase: Math.random() * 6.28,
+        vita: Math.random() * 0.5 + 0.5, hue: 18 + Math.random() * 26
+      };
+    };
     const resize = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight;
@@ -75,6 +108,13 @@
         ctx.globalCompositeOperation = 'lighter';
         for (const b of braci) {
           b.y -= b.vy; b.x += b.vx + Math.sin(t / 900 + b.fase) * 0.35;
+          if (b.cenere) {
+            const a = b.vita * 0.45 * Math.min(1, b.y / 80) * (0.7 + 0.3 * Math.sin(t / 400 + b.fase));
+            ctx.fillStyle = `hsla(30,12%,72%,${Math.max(0, a)})`;
+            ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill();
+            if (b.y > H + 20) Object.assign(b, nuova(false));
+            continue;
+          }
           const alt = 1 - b.y / H;
           const a = Math.max(0, b.vita * (1 - alt * 0.9)) * (0.6 + 0.4 * Math.sin(t / 200 + b.fase));
           const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 5);
