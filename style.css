@@ -321,3 +321,28 @@ footer .motto::after{content:"✦";display:block;color:var(--gold);font-style:no
 @media(prefers-reduced-motion:reduce){.trailer-frame{animation:none;box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 60px rgba(232,180,90,.14)}}
 .trailer-frame video{display:block;width:100%;height:auto;border-radius:18px}
 @media(max-width:480px){.trailer-frame{max-width:86vw}}
+
+/* EPIC */
+/* Hero: video intro come sfondo (solo in verticale, deciso da JS) */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;display:none;filter:brightness(.62) saturate(1.12) contrast(1.05);pointer-events:none}
+.hero-video.on{display:block;animation:appari 1.4s ease-out both}
+
+/* Classi con ritratto */
+.classi-grid .classe{padding:0 0 1.35rem;display:flex;flex-direction:column}
+.classe .ritratto{position:relative;aspect-ratio:597/620;overflow:hidden;margin-bottom:1rem;background:#000}
+.classe .ritratto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:opacity .9s ease,transform 1.4s ease,filter .6s;filter:brightness(.84) saturate(.95)}
+.classe .ritratto img.alt{opacity:0}
+.classe:hover .ritratto img{transform:scale(1.07);filter:brightness(1) saturate(1.12)}
+.classe:hover .ritratto img.alt{opacity:1}
+.classe .ritratto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 30%,transparent 58%,var(--card) 98%);pointer-events:none}
+.classi-grid .classe .sigillo{position:absolute;top:.75rem;left:.75rem;width:40px;height:40px;font-size:1.1rem;margin:0;z-index:2;background:radial-gradient(circle,rgba(26,10,5,.92),rgba(0,0,0,.6));backdrop-filter:blur(4px)}
+.classi-grid .classe h3,.classi-grid .classe p{padding:0 1.2rem}
+.classi-grid .classe h3{margin-top:.1rem}
+.classe .nuova{position:absolute;top:.85rem;right:.85rem;z-index:2;font-family:var(--title);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:.42rem .75rem;border-radius:999px;color:#1a0b04;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--ember));box-shadow:0 0 22px rgba(255,106,43,.65);animation:pulsa 3s ease-in-out infinite}
+
+/* Dock di download (appare dopo l'hero) */
+.dock{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));translate:-50% 160%;z-index:70;display:flex;align-items:center;gap:1rem;padding:.55rem .6rem .55rem 1.2rem;border-radius:999px;background:rgba(10,7,6,.88);backdrop-filter:blur(12px);border:1px solid rgba(232,180,90,.38);box-shadow:0 20px 60px -20px #000,0 0 44px -12px rgba(255,106,43,.55);transition:translate .55s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:0;white-space:nowrap;max-width:calc(100vw - 1.5rem)}
+.dock.on{translate:-50% 0;opacity:1}
+.dock span{font-family:var(--title);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){.dock{padding-left:.6rem}.dock span{display:none}}
+@media(prefers-reduced-motion:reduce){.dock{transition:none}.classe .nuova{animation:none}}

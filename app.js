@@ -207,3 +207,26 @@
 
   $$('.anno').forEach(e => { e.textContent = new Date().getFullYear(); });
 })();
+/* EPIC */
+/* Video intro come sfondo dell'hero: solo in verticale e senza risparmio dati / reduced motion */
+(function () {
+  const v = document.querySelector('.hero-video'); if (!v || !v.dataset.src) return;
+  const c = navigator.connection || {};
+  const ok = matchMedia('(orientation: portrait)').matches
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && !c.saveData && !/2g/.test(c.effectiveType || '');
+  if (!ok) return;
+  v.src = v.dataset.src; v.classList.add('on');
+  const p = v.play(); if (p && p.catch) p.catch(() => v.classList.remove('on'));
+})();
+/* Dock di download: compare dopo l'hero, sparisce sulla CTA finale */
+(function () {
+  const d = document.querySelector('.dock'); if (!d) return;
+  const fin = document.getElementById('accesso');
+  let fineVisibile = false;
+  const agg = () => d.classList.toggle('on', scrollY > innerHeight * .85 && !fineVisibile);
+  if (fin && 'IntersectionObserver' in window) {
+    new IntersectionObserver(e => { fineVisibile = e[0].isIntersecting; agg(); }, { threshold: .12 }).observe(fin);
+  }
+  addEventListener('scroll', agg, { passive: true }); agg();
+})();
