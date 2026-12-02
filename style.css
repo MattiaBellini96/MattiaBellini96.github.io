@@ -312,8 +312,12 @@ footer .motto::after{content:"✦";display:block;color:var(--gold);font-style:no
 .trailer .kicker,.trailer h2{text-align:center}
 .trailer .lead{margin-inline:auto}
 .trailer-frame{max-width:360px;margin:2.6rem auto 0;border-radius:18px;overflow:hidden;position:relative;
-  border:1px solid rgba(232,180,90,.38);
-  box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),0 0 60px rgba(232,180,90,.08);
-  background:#0a0706}
+  border:1px solid rgba(232,180,90,.45);background:#0a0706;
+  animation:trailerGlow 4.5s ease-in-out infinite}
+@keyframes trailerGlow{
+  0%,100%{box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4),0 0 48px rgba(232,180,90,.12)}
+  50%{box-shadow:0 26px 82px rgba(0,0,0,.66),0 0 0 1px rgba(0,0,0,.4),0 0 92px rgba(232,180,90,.30)}
+}
+@media(prefers-reduced-motion:reduce){.trailer-frame{animation:none;box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 60px rgba(232,180,90,.14)}}
 .trailer-frame video{display:block;width:100%;height:auto;border-radius:18px}
 @media(max-width:480px){.trailer-frame{max-width:86vw}}
