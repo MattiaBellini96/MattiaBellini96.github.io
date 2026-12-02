@@ -346,3 +346,21 @@ footer .motto::after{content:"✦";display:block;color:var(--gold);font-style:no
 .dock span{font-family:var(--title);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:560px){.dock{padding-left:.6rem}.dock span{display:none}}
 @media(prefers-reduced-motion:reduce){.dock{transition:none}.classe .nuova{animation:none}}
+
+/* PAGINA LEGALE (privacy) */
+.pagina-legale .nav{position:sticky}
+.legale{padding-top:clamp(3rem,8vw,5rem)}
+.legale .lead{margin-bottom:2.4rem}
+.legale-box{max-width:760px;margin:0 auto 3rem;padding:1.6rem 1.8rem;border-radius:var(--r);border:1px solid rgba(232,180,90,.38);background:linear-gradient(180deg,rgba(255,106,43,.08),var(--card));box-shadow:0 20px 60px -30px #000}
+.legale-box h3{font-family:var(--title);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin-bottom:.9rem}
+.legale-box ul{list-style:none;display:grid;gap:.7rem}
+.legale-box li{position:relative;padding-left:1.5rem;color:var(--muted);font-size:1.08rem;line-height:1.55}
+.legale-box li::before{content:"✦";position:absolute;left:0;top:.1rem;color:var(--ember)}
+.legale-box li b{color:var(--ink)}
+.legale-testo{max-width:760px;margin:0 auto}
+.legale-testo h3{font-family:var(--title);font-size:1.15rem;letter-spacing:.08em;color:var(--gold2);margin:2.4rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.legale-testo h3:first-child{border-top:0;padding-top:0;margin-top:0}
+.legale-testo p{color:var(--muted);font-size:1.12rem;line-height:1.7;margin-bottom:1rem}
+.legale-testo p b{color:var(--ink);font-weight:600}
+.legale-testo a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.legale-testo code{font-family:ui-monospace,monospace;font-size:.92em;padding:.1em .4em;border-radius:6px;background:rgba(255,255,255,.06);color:var(--ink)}

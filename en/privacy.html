@@ -1,85 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy notice · SkyNet</title>
-  <meta name="description" content="How SkyNet accesses Google account data, how it uses it, and how to revoke access.">
-  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy policy · La Corona di Cenere</title>
+  <meta name="description" content="What data La Corona di Cenere handles: the game on your phone, the optional online mode and this website. No ads, no tracking, no email required.">
+  <meta name="theme-color" content="#0a0706">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mattiabellini96.github.io/en/privacy.html">
-  <link rel="stylesheet" href="../privacy.css">
+  <link rel="alternate" hreflang="it" href="https://mattiabellini96.github.io/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://mattiabellini96.github.io/en/privacy.html">
+  <link rel="icon" type="image/png" href="../img/icona.png">
+  <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-
-<div class="progress" id="progress"></div>
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-  <span class="grid"></span>
-</div>
-
-<header class="top">
+<body class="pagina-legale">
+<header class="nav solid">
   <div class="wrap">
-    <a class="brand" href="./"><span class="dot"></span>SkyNet</a>
-    <div class="nav-right">
-      <nav class="menu">
-        <a href="./">Home</a>
-        <a href="https://github.com/MattiaBellini96">GitHub</a>
-      </nav>
-      <div class="tools">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
-        <span class="lang">
-          <a href="../privacy.html">IT</a>
-          <a class="on" href="privacy.html" aria-current="page">EN</a>
-        </span>
-      </div>
-    </div>
+    <a class="brand" href="./"><img src="../img/icona.png" alt="" width="34" height="34">La Corona di Cenere</a>
+    <nav class="links" id="menu">
+      <a href="./#eroi">Heroes</a>
+      <a href="./#compagnia">Online</a>
+      <a class="lang" href="../privacy.html" hreflang="it" lang="it">IT</a>
+      <a class="btn btn-fire btn-sm" href="../download/LaCoronaDiCenere-Demo.apk" download>Download the demo</a>
+    </nav>
   </div>
 </header>
 
-<main class="doc">
-  <h1>Privacy notice</h1>
-  <p class="date">Last updated: 7 October 2026</p>
+<main>
+<section class="legale">
+  <div class="wrap">
+    <p class="kicker">Privacy policy</p>
+    <h2>Your data stays yours</h2>
+    <p class="lead">Last updated: 2 December 2026. This policy covers the game <em>La Corona di Cenere</em> (demo and full version), its online mode and this website.</p>
 
-  <p>SkyNet is a personal assistant for private use, run by Mattia Bellini for himself. It is not a service offered to the public and has no other users. This page describes what data it handles and how.</p>
+    <div class="legale-box">
+      <h3>In short</h3>
+      <ul>
+        <li><b>No ads, no tracking.</b> The game contains no advertising, analytics or other third-party SDKs.</li>
+        <li><b>Solo play: no account.</b> Your games are saved only on your phone.</li>
+        <li><b>Online: just a username and a password.</b> We never ask for an email address, phone number or real name.</li>
+        <li><b>One Android permission only:</b> Internet, for the online mode. No contacts, location, camera, microphone or files.</li>
+      </ul>
+    </div>
 
-  <h2>Google account data</h2>
-  <p>When the owner connects his account, SkyNet asks Google for a single permission: managing <strong>Google Calendar events</strong>. With that permission it can:</p>
-  <ul>
-    <li>read events, to show the agenda and avoid clashes;</li>
-    <li>create and edit events, at the owner's explicit request.</li>
-  </ul>
-  <p>SkyNet does not request access to other Google services through this application.</p>
+    <div class="legale-testo">
+      <h3>1. Who processes the data</h3>
+      <p>The data controller is Mattia Bellini, the game's independent developer. You can reach him through his <a href="https://github.com/MattiaBellini96" target="_blank" rel="noopener">GitHub profile</a>.</p>
 
-  <h2>How it is used</h2>
-  <p>Calendar data is used only to carry out the owner's requests: answering questions about the agenda, adding events, setting reminders. It is not used for advertising, profiling or analytics, and it is not sold.</p>
+      <h3>2. The game on your phone</h3>
+      <p><b>Saves and settings.</b> Heroes, games, progress and preferences are stored in the app's private storage on your device. They are never sent anywhere. Uninstalling the app deletes them.</p>
+      <p><b>Permissions.</b> The app requests only the <code>INTERNET</code> permission, used exclusively for the online mode described below. If you play solo, the app opens no network connections.</p>
+      <p><b>Third parties.</b> There are no advertising, analytics, crash-reporting or social-login libraries. The app does not read the device's advertising identifier.</p>
 
-  <h2>Where it stays</h2>
-  <p>Access credentials and the request history are kept on the owner's private server. To process a request, its content may be sent to an artificial intelligence model, local or from an external provider, solely to obtain the answer.</p>
+      <h3>3. The online mode (optional)</h3>
+      <p>Playing in a party, joining guilds and using the chat require an account on the game server. It is your choice: everything else works without one.</p>
+      <p><b>Account.</b> We ask for a username (3 to 16 characters) and a password of at least 8 characters. The password is never stored in clear text: the server keeps only a salted hash (scrypt), which does not allow anyone, including the developer, to recover it.</p>
+      <p><b>Sessions.</b> On login a random token is generated and kept on your phone; the server stores only its SHA-256 fingerprint. The session expires after 30 days or when you log out.</p>
+      <p><b>Game data.</b> To run shared sessions the server stores the party's game state, your hero, the guild you belong to, your friends list and friend requests.</p>
+      <p><b>Chat.</b> Chat messages (location, global, guild) are at most 300 characters long and only the latest 200 messages per channel are kept on the server: older ones are deleted automatically. Message reports submitted by players are kept for moderation.</p>
+      <p><b>IP address and security.</b> The connection's IP address is used for anti-abuse limits (failed login attempts, number of registrations, simultaneous connections) and recorded in a security log for account-related events such as failed logins and password changes. It protects your account and the service and is not used for anything else.</p>
+      <p><b>Where and how.</b> Data is held on a private server run directly by the developer, in Italy. The connection between the app and the server is encrypted (TLS). No external provider receives account data.</p>
+      <p><b>Legal basis.</b> Processing is necessary to provide the service you request by creating an account (Art. 6(1)(b) GDPR); anti-abuse checks rely on the legitimate interest in protecting the service and other players (Art. 6(1)(f)).</p>
 
-  <h2>Sharing</h2>
-  <p>Data is not shared with third parties, except as described above for processing a request or where required by law.</p>
+      <h3>4. Retention and deletion</h3>
+      <p>Your account, online saves, friends and guild membership are kept for as long as the account exists. You can log out at any time to revoke the session on your device. To delete the account together with all linked data (online hero, friends, guild membership, any messages still stored) contact the developer stating your username: deletion is completed within 30 days. Security log entries are kept for as long as needed to prevent abuse and then removed.</p>
 
-  <h2>Revoking access</h2>
-  <p>Access can be revoked at any time from the <a href="https://myaccount.google.com/permissions">Third-party access</a> page of the Google account. From that moment SkyNet can no longer read or edit the calendar.</p>
+      <h3>5. Your rights</h3>
+      <p>You may request access to your data, rectification, erasure, restriction of processing and portability, and you may object to processing based on legitimate interest. You may also lodge a complaint with your data protection authority (in Italy, the Garante per la protezione dei dati personali). Use the contact above to exercise your rights.</p>
 
-  <h2>This site</h2>
-  <p>The site is static and hosted on GitHub Pages. It uses no cookies, no analytics tools and no third-party resources. GitHub, as the hosting provider, may log technical visit data such as the IP address, under its own policies.</p>
+      <h3>6. Children</h3>
+      <p>The game tells a fantasy story with combat. The online mode includes a chat with other players and is reserved for people aged 14 or older; if you are younger, play solo or with the consent of a parent or guardian.</p>
 
-  <h2>Contact</h2>
-  <p>For questions about this notice: <a href="https://github.com/MattiaBellini96">Mattia Bellini's GitHub profile</a>.</p>
+      <h3>7. This website</h3>
+      <p>The site is static and hosted on GitHub Pages. It uses no cookies, has no analytics and loads no third-party resources: fonts, images, video and the demo file are served from here. GitHub, as the hosting provider, may log technical data about visits (such as the IP address) under its <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">own privacy statement</a>.</p>
+
+      <h3>8. Changes</h3>
+      <p>If anything changes, the new version is published on this page with its update date. Substantial changes to the online mode are also announced in the game.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Mattia Bellini</span>
-    <nav>
-      <a href="./">Home</a>
-      <a href="../privacy.html">Italiano</a>
-      <a href="https://github.com/MattiaBellini96">GitHub</a>
-    </nav>
+    <p class="motto">Three shards. A king made of ash. One choice at a time.</p>
+    <span>© 2026 Mattia Bellini · La Corona di Cenere</span>
+    <nav><a href="./">Home</a><a href="../privacy.html" hreflang="it">Italiano</a><a href="https://github.com/MattiaBellini96" target="_blank" rel="noopener">GitHub</a></nav>
   </div>
 </footer>
-
-<script src="../privacy.js" defer></script>
 </body>
 </html>
